@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Барбершоп</title>
+  <meta name="description" content="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@500;600&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;1,6..12,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p class="demo-banner" id="demo-banner" role="note" hidden>Демо-проект: адрес, телефон, цены, мастера и отзывы вымышленные</p>
+  <div class="pole" aria-hidden="true"></div>
+
+  <header class="header" id="top">
+    <div class="header__bar">
+      <a class="logo" href="#top" id="logo"></a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#services" data-l="nav-services">Услуги</a>
+        <a href="#booking" data-l="nav-booking">Запись</a>
+        <a href="#contacts" data-l="nav-contacts">Контакты</a>
+      </nav>
+    </div>
+    <div class="header__hero">
+      <p class="eyebrow" id="tagline"></p>
+      <h1 id="brand"></h1>
+      <p class="lead" id="lead"></p>
+      <p class="promo" id="promo" hidden></p>
+      <div class="quick" id="quick-hero"></div>
+      <div class="pole3d" id="pole3d" aria-hidden="true" hidden>
+        <span class="pole3d__cap pole3d__cap--top"></span>
+        <span class="pole3d__tube"></span>
+        <span class="pole3d__cap pole3d__cap--bottom"></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="section__head">
+        <p class="eyebrow" data-l="services-eyebrow">Меню</p>
+        <h2 id="services-title" data-l="services-title">Услуги</h2>
+      </div>
+      <ul class="menu" id="menu"></ul>
+    </section>
+
+    <section class="section" id="masters" aria-labelledby="masters-title" hidden>
+      <div class="section__head">
+        <p class="eyebrow">Команда</p>
+        <h2 id="masters-title">Мастера</h2>
+      </div>
+      <ul class="masters" id="masters-list"></ul>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title" hidden>
+      <div class="section__head">
+        <p class="eyebrow" data-l="gallery-eyebrow">Работы</p>
+        <h2 id="gallery-title" data-l="gallery-title">Фото</h2>
+      </div>
+      <ul class="gallery" id="gallery-list"></ul>
+    </section>
+
+    <section class="section" id="reviews" aria-labelledby="reviews-title" hidden>
+      <div class="section__head">
+        <p class="eyebrow">Гости о нас</p>
+        <h2 id="reviews-title">Отзывы</h2>
+      </div>
+      <ul class="reviews" id="reviews-list"></ul>
+    </section>
+
+    <section class="section" id="booking" aria-labelledby="booking-title">
+      <div class="section__head">
+        <p class="eyebrow" data-l="booking-eyebrow">Визит</p>
+        <h2 id="booking-title" data-l="booking-title">Запись</h2>
+        <p class="section__text" id="booking-text"></p>
+      </div>
+      <form class="form" id="book-form" novalidate>
+        <label class="field">
+          <span>Имя</span>
+          <input type="text" name="name" autocomplete="name" required maxlength="60" placeholder="Как к вам обращаться">
+        </label>
+        <label class="field">
+          <span>Телефон</span>
+          <input type="tel" name="phone" autocomplete="tel" required inputmode="tel" placeholder="+7 900 000-00-00">
+        </label>
+        <label class="field" id="service-field">
+          <span data-l="service-label">Услуга</span>
+          <select name="service" id="service" required>
+            <option value="" disabled selected data-l="service-placeholder">Выберите услугу</option>
+          </select>
+        </label>
+        <label class="field" id="master-field" hidden>
+          <span>Мастер</span>
+          <select name="master" id="master">
+            <option value="">Любой мастер</option>
+          </select>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span data-l="date-label">Дата</span>
+            <input type="date" name="date" id="date" required>
+          </label>
+          <label class="field" id="time-field">
+            <span data-l="time-label">Время</span>
+            <select name="time" id="time">
+              <option value="">Любое</option>
+            </select>
+          </label>
+        </div>
+        <label class="field" id="comment-field" hidden>
+          <span id="comment-label">Комментарий</span>
+          <textarea name="comment" id="comment" rows="3" maxlength="300"></textarea>
+        </label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form__consent" id="form-consent"></p>
+        <p class="form__error" id="form-error" hidden>Укажите имя и телефон.</p>
+        <button type="submit" data-l="submit">Отправить заявку</button>
+        <p class="form__ok" id="form-ok" hidden role="status"></p>
+      </form>
+    </section>
+
+    <section class="section" id="contacts" aria-labelledby="contacts-title">
+      <div class="section__head">
+        <p class="eyebrow" data-l="contacts-eyebrow">Где мы</p>
+        <h2 id="contacts-title" data-l="contacts-title">Контакты</h2>
+      </div>
+      <dl class="contacts" id="contacts-list"></dl>
+      <div class="quick" id="quick-contacts"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p id="footer-brand"></p>
+    <a href="#top">Наверх</a>
+    <p class="footer__legal"><a href="privacy.html">Политика конфиденциальности</a></p>
+    <p class="footer__legal" id="footer-legal" hidden></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <img alt="">
+    <button type="button" class="lightbox__close" aria-label="Закрыть">×</button>
+  </div>
+
+  <div class="cookie" id="cookie-bar" hidden>
+    <p>Мы используем cookies для работы сайта. Оставаясь на сайте, вы соглашаетесь на их использование. <a href="privacy.html">Политика конфиденциальности</a>.</p>
+    <button type="button" id="cookie-ok">Принимаю</button>
+  </div>
+
+  <div class="sticky" id="sticky">
+    <a class="btn" href="#booking" data-l="bookCta">Записаться</a>
+    <a class="btn btn--ghost" id="sticky-call" href="#" hidden>Позвонить</a>
+  </div>
+
+  <noscript>Для работы сайта включите JavaScript.</noscript>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var S = window.SITE || {};
+      document.documentElement.classList.add("js");
+      var $ = function (id) { return document.getElementById(id); };
+      var setText = function (el, value) { el.textContent = value == null ? "" : String(value); };
+      var labels = S.labels || {};
+      var lab = function (key, def) { return labels[key] != null ? labels[key] : def; };
+      document.querySelectorAll("[data-l]").forEach(function (e) {
+        var v = labels[e.getAttribute("data-l")];
+        if (v != null) setText(e, v);
+      });
+
+      // --- Общие данные ---
+      var brand = S.brand || "Название";
+      document.title = brand + (S.businessType ? " — " + S.businessType : "");
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta && S.description) meta.setAttribute("content", S.description);
+      if (S.accent) document.documentElement.style.setProperty("--accent", S.accent);
+      if (S.demo) {
+        if (S.demoText) setText($("demo-banner"), S.demoText);
+        $("demo-banner").hidden = false;
+      }
+      if (S.decoration === "pole") $("pole3d").hidden = false;
+
+      setText($("logo"), brand);
+      setText($("brand"), brand);
+      setText($("footer-brand"), brand);
+      setText($("tagline"), S.tagline);
+      setText($("lead"), S.lead);
+      setText($("booking-text"), S.bookingText || "Оставьте имя и телефон. Администратор перезвонит и подтвердит время.");
+
+      // Длинные названия делаем чуть меньше, чтобы не вылезали за экран
+      var h1 = $("brand");
+      if (brand.length > 12) h1.style.fontSize = "clamp(2.2rem, 9vw, 4rem)";
+      else if (brand.length > 7) h1.style.fontSize = "clamp(3rem, 12vw, 5.5rem)";
+
+      // --- Услуги ---
+      var ICONS = {
+        scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M8.1 15.9L20 4"/>',
+        comb: '<rect x="3" y="5" width="18" height="6" rx="1.5"/><path d="M6 11v7M9.5 11v7M13 11v7M16.5 11v7"/>',
+        razor: '<path d="M3 19h11"/><path d="M14 19l6-10-3.5-2-6 8"/><path d="M7 15l3 4"/>',
+        kid: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.5 2 2 3.5 2s2.5-.5 3.5-2M9 9.5h.01M15 9.5h.01"/>'
+      };
+      function makeIcon(key) {
+        if (!ICONS[key]) return null;
+        var ns = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.6");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("class", "menu__icon");
+        svg.setAttribute("aria-hidden", "true");
+        svg.innerHTML = ICONS[key];
+        return svg;
+      }
+
+      var menu = $("menu");
+      (S.services || []).forEach(function (item) {
+        var li = document.createElement("li");
+        var main = document.createElement("div");
+        main.className = "menu__main";
+        var icon = makeIcon(item.icon);
+        if (icon) main.appendChild(icon);
+        var left = document.createElement("div");
+        var name = document.createElement("p");
+        name.className = "menu__name";
+        setText(name, item.name);
+        left.appendChild(name);
+        if (item.note) {
+          var note = document.createElement("p");
+          note.className = "menu__note";
+          setText(note, item.note);
+          left.appendChild(note);
+        }
+        main.appendChild(left);
+        var price = document.createElement("p");
+        price.className = "menu__price";
+        setText(price, item.price);
+        li.appendChild(main);
+        li.appendChild(price);
+        menu.appendChild(li);
+      });
+
+      // --- Фото вверху и галерея ---
+      if (S.heroImage) {
+        var header = document.getElementById("top");
+        header.style.backgroundImage = "linear-gradient(180deg, rgba(12,12,12,0.55), #0c0c0c), url('" + String(S.heroImage).replace(/'/g, "%27") + "')";
+      }
+      if (S.gallery && S.gallery.length) {
+        var list = $("gallery-list");
+        S.gallery.forEach(function (photo) {
+          var li = document.createElement("li");
+          li.className = "gallery__item";
+          var img = document.createElement("img");
+          img.loading = "lazy";
+          img.src = photo.src;
+          img.alt = photo.alt || "";
+          li.appendChild(img);
+          list.appendChild(li);
+        });
+        $("gallery").hidden = false;
+        var nav = document.querySelector(".nav");
+        var link = document.createElement("a");
+        link.href = "#gallery";
+        setText(link, "Фото");
+        nav.insertBefore(link, nav.children[1]);
+      }
+
+      // --- Акция, мастера, отзывы ---
+      if (S.promo && S.promo.title) {
+        var promo = $("promo");
+        setText(promo, S.promo.title + (S.promo.note ? " · " + S.promo.note : ""));
+        promo.hidden = false;
+      }
+      var navEl = document.querySelector(".nav");
+      var bookLink = navEl.querySelector('a[href="#booking"]');
+      function navLink(label, href) {
+        var a = document.createElement("a");
+        a.href = href;
+        setText(a, label);
+        navEl.insertBefore(a, bookLink);
+      }
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) setText(e, text);
+        return e;
+      }
+
+      if (S.masters && S.masters.length) {
+        var mlist = $("masters-list");
+        S.masters.forEach(function (m) {
+          var card = el("li", "master");
+          var pic = el("div", "master__pic");
+          if (m.photo) {
+            var im = document.createElement("img");
+            im.src = m.photo; im.alt = m.name || ""; im.loading = "lazy";
+            pic.appendChild(im);
+          } else {
+            setText(pic, String(m.name || "?").charAt(0));
+          }
+          var go = el("a", "btn btn--ghost", lab("bookCta", "Записаться"));
+          go.href = "#booking";
+          go.addEventListener("click", function () { var sel = $("master"); if (sel) sel.value = m.name; });
+          card.appendChild(pic);
+          card.appendChild(el("p", "master__name", m.name));
+          if (m.role) card.appendChild(el("p", "master__role", m.role));
+          card.appendChild(go);
+          mlist.appendChild(card);
+        });
+        $("masters").hidden = false;
+        navLink("Мастера", "#masters");
+      }
+
+      if (S.reviews && S.reviews.length) {
+        var rlist = $("reviews-list");
+        S.reviews.forEach(function (r) {
+          var li = el("li", "review");
+          li.appendChild(el("p", "review__text", r.text));
+          li.appendChild(el("p", "review__name", r.name));
+          rlist.appendChild(li);
+        });
+        $("reviews").hidden = false;
+        navLink("Отзывы", "#reviews");
+      }
+
+      // --- Увеличение фото галереи ---
+      var lb = $("lightbox");
+      var lbImg = lb.querySelector("img");
+      function closeLb() { lb.hidden = true; lbImg.removeAttribute("src"); }
+      $("gallery-list").addEventListener("click", function (e) {
+        var img = e.target.closest ? e.target.closest("img") : null;
+        if (!img) return;
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.hidden = false;
+      });
+      lb.addEventListener("click", closeLb);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+
+      // --- Подвал и cookies ---
+      var L = S.legal || {};
+      var legalLine = [L.owner, L.inn ? "ИНН " + L.inn : ""].filter(Boolean).join(", ");
+      if (legalLine) {
+        setText($("footer-legal"), "© " + new Date().getFullYear() + " " + legalLine);
+        $("footer-legal").hidden = false;
+      }
+      if (S.cookieBanner) {
+        var seen = false;
+        try { seen = localStorage.getItem("cookies-ok") === "1"; } catch (err) {}
+        if (!seen) {
+          var bar = $("cookie-bar");
+          bar.hidden = false;
+          $("cookie-ok").addEventListener("click", function () {
+            bar.hidden = true;
+            try { localStorage.setItem("cookies-ok", "1"); } catch (err) {}
+          });
+        }
+      }
+
+      // --- Контакты ---
+      var contacts = $("contacts-list");
+      function addContact(label, fill) {
+        var wrap = document.createElement("div");
+        var dt = document.createElement("dt");
+        var dd = document.createElement("dd");
+        setText(dt, label);
+        fill(dd);
+        wrap.appendChild(dt);
+        wrap.appendChild(dd);
+        contacts.appendChild(wrap);
+      }
+      var address = Array.isArray(S.address) ? S.address : (S.address ? [S.address] : []);
+      if (address.length) {
+        addContact("Адрес", function (dd) {
+          address.forEach(function (line, i) {
+            if (i) dd.appendChild(document.createElement("br"));
+            dd.appendChild(document.createTextNode(line));
+          });
+        });
+      }
+      if (S.phone) {
+        addContact("Телефон", function (dd) {
+          var a = document.createElement("a");
+          a.href = "tel:" + String(S.phone).replace(/[^\d+]/g, "");
+          setText(a, S.phone);
+          dd.appendChild(a);
+        });
+      }
+      if (S.hours) addContact("Часы", function (dd) { setText(dd, S.hours); });
+
+      // --- Кнопки связи и закреплённая кнопка ---
+      var tel = S.phone ? "tel:" + String(S.phone).replace(/[^\d+]/g, "") : "";
+      var tg = S.telegram ? "https://t.me/" + String(S.telegram).replace(/^@/, "") : "";
+      var wa = S.whatsapp ? "https://wa.me/" + String(S.whatsapp).replace(/\D/g, "") : "";
+      var route = address.length ? "https://yandex.ru/maps/?text=" + encodeURIComponent(address.join(", ")) : "";
+
+      function addBtn(box, label, href, ghost, external) {
+        var a = document.createElement("a");
+        a.className = "btn" + (ghost ? " btn--ghost" : "");
+        a.href = href;
+        setText(a, label);
+        if (external) { a.target = "_blank"; a.rel = "noopener"; }
+        box.appendChild(a);
+      }
+      var heroBox = $("quick-hero");
+      addBtn(heroBox, lab("bookCta", "Записаться"), "#booking", false, false);
+      if (tel) addBtn(heroBox, "Позвонить", tel, true, false);
+
+      var contactsBox = $("quick-contacts");
+      if (tel) addBtn(contactsBox, "Позвонить", tel, true, false);
+      if (tg) addBtn(contactsBox, "Telegram", tg, true, true);
+      if (wa) addBtn(contactsBox, "WhatsApp", wa, true, true);
+      if (S.vk && /^https?:\/\//.test(S.vk)) addBtn(contactsBox, "ВКонтакте", String(S.vk), true, true);
+      if (route) addBtn(contactsBox, "Маршрут", route, true, true);
+      if (!contactsBox.children.length) contactsBox.hidden = true;
+
+      var sticky = $("sticky");
+      if (tel) { var call = $("sticky-call"); call.href = tel; call.hidden = false; }
+      if ("IntersectionObserver" in window) {
+        // Когда форма записи на экране, закреплённая кнопка не нужна
+        new IntersectionObserver(function (entries) {
+          sticky.classList.toggle("is-hidden", entries[0].isIntersecting);
+        }, { threshold: 0.2 }).observe($("booking"));
+      }
+
+      // --- Форма записи ---
+      var form = $("book-form");
+      var error = $("form-error");
+      var ok = $("form-ok");
+      var button = form.querySelector("button[type=submit]");
+      var consent = $("form-consent");
+      setText(consent, (S.consentText || "Нажимая кнопку, вы соглашаетесь на обработку персональных данных") + " и с ");
+      var pl = document.createElement("a");
+      pl.href = "privacy.html";
+      setText(pl, "политикой конфиденциальности");
+      consent.appendChild(pl);
+      consent.appendChild(document.createTextNode("."));
+      setText(ok, S.successText || "Заявка принята. Мы перезвоним в ближайшее время.");
+
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+
+      var serviceSelect = $("service");
+      (S.services || []).forEach(function (item) {
+        var o = document.createElement("option");
+        o.value = item.name;
+        setText(o, item.name + (item.price ? " — " + item.price : ""));
+        serviceSelect.appendChild(o);
+      });
+      if (!(S.services && S.services.length)) $("service-field").hidden = true;
+
+      if (S.masters && S.masters.length) {
+        var masterSelect = $("master");
+        S.masters.forEach(function (m) {
+          var mo = document.createElement("option");
+          mo.value = m.name;
+          setText(mo, m.name);
+          masterSelect.appendChild(mo);
+        });
+        $("master-field").hidden = false;
+      }
+
+      if (S.comment) {
+        setText($("comment-label"), S.comment.label || "Комментарий");
+        if (S.comment.placeholder) $("comment").placeholder = S.comment.placeholder;
+        $("comment-field").hidden = false;
+      }
+
+      var dateInput = $("date");
+      var today = new Date();
+      dateInput.min = iso(today);
+      dateInput.max = iso(new Date(today.getTime() + 90 * 86400000));
+
+      var timeSelect = $("time");
+      var B = S.booking;
+      if (B && B.from && B.to) {
+        var toMin = function (s) { var p = String(s).split(":"); return (+p[0]) * 60 + (+p[1] || 0); };
+        var step = +B.stepMinutes || 60;
+        for (var t = toMin(B.from); t <= toMin(B.to); t += step) {
+          var label = pad(Math.floor(t / 60)) + ":" + pad(t % 60);
+          var opt = document.createElement("option");
+          opt.value = label;
+          setText(opt, label);
+          timeSelect.appendChild(opt);
+        }
+      } else {
+        $("time-field").hidden = true;
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var data = new FormData(form);
+        var name = String(data.get("name") || "").trim();
+        var phone = String(data.get("phone") || "").trim();
+        var digits = phone.replace(/\D/g, "");
+        var service = String(data.get("service") || "");
+        var date = String(data.get("date") || "");
+        var time = String(data.get("time") || "");
+        var needService = !$("service-field").hidden;
+
+        if (name.length < 2 || digits.length < 10 || (needService && !service) || !date || date < dateInput.min) {
+          setText(error, lab("formError", "Заполните имя, телефон, услугу и дату."));
+          error.hidden = false;
+          ok.hidden = true;
+          return;
+        }
+        if (!S.workerUrl) {
+          setText(error, "Форма пока не подключена.");
+          error.hidden = false;
+          ok.hidden = true;
+          return;
+        }
+
+        error.hidden = true;
+        ok.hidden = true;
+        button.disabled = true;
+
+        fetch(S.workerUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: name, phone: phone, service: service, master: String(data.get("master") || ""), comment: String(data.get("comment") || ""), date: date, time: time, website: String(data.get("website") || "") })
+        }).then(function (response) {
+          if (!response.ok) throw new Error("Bad status " + response.status);
+          ok.hidden = false;
+          form.reset();
+        }).catch(function () {
+          setText(error, "Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.");
+          error.hidden = false;
+        }).then(function () {
+          button.disabled = false;
+        });
+      });
+
+      // --- Плавное появление блоков при прокрутке ---
+      var items = document.querySelectorAll(".section__head, .menu li, .gallery__item, .master, .review, .form, .contacts > div");
+      var show = function (el) { el.classList.add("is-in"); };
+      items.forEach(function (el, i) { el.classList.add("reveal"); el.style.transitionDelay = (i % 5) * 60 + "ms"; });
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        items.forEach(function (el) { io.observe(el); });
+      } else {
+        items.forEach(show);
+      }
+    })();
+  </script>
+</body>
+</html>
