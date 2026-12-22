@@ -25,7 +25,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Nunito Sans", "Segoe UI", sans-serif;
+  font-family: var(--font-body, "Nunito Sans", "Segoe UI", sans-serif);
   font-size: 1.0625rem;
   font-weight: 400;
   line-height: 1.65;
@@ -55,7 +55,7 @@ a {
 }
 
 .logo {
-  font-family: "Cormorant Infant", Georgia, serif;
+  font-family: var(--font-head, "Cormorant Infant", Georgia, serif);
   font-size: 1.45rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -97,8 +97,8 @@ a {
 h1,
 h2 {
   margin: 0;
-  font-family: "Cormorant Infant", Georgia, serif;
-  font-weight: 500;
+  font-family: var(--font-head, "Cormorant Infant", Georgia, serif);
+  font-weight: var(--head-weight, 500);
   letter-spacing: 0.02em;
 }
 
@@ -195,7 +195,8 @@ h2 {
 }
 
 .field input::placeholder {
-  color: #5c5853;
+  color: var(--muted);
+  opacity: 0.7;
 }
 
 .field input:focus {
@@ -231,7 +232,7 @@ button:focus-visible {
 }
 
 .form__error {
-  color: #d7a3a3;
+  color: var(--danger, #d7a3a3);
 }
 
 .form__ok {
@@ -314,7 +315,7 @@ dd {
   margin: 0;
   padding: 0.55rem var(--pad);
   background: var(--accent);
-  color: #0c0c0c;
+  color: var(--on-accent, #0c0c0c);
   font-size: 0.85rem;
   font-weight: 600;
   text-align: center;
@@ -457,10 +458,10 @@ button:hover { transform: translateY(-1px); }
   font-size: 1rem;
   letter-spacing: 0;
   text-transform: none;
-  color-scheme: dark;
+  color-scheme: var(--scheme, dark);
 }
 .field select { cursor: pointer; }
-.field select option { background: #141312; color: var(--ink); }
+.field select option { background: var(--surface, #141312); color: var(--ink); }
 .field select:focus,
 .field input[type="date"]:focus { outline: none; border-bottom-color: var(--accent); }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
@@ -481,7 +482,7 @@ button:hover { transform: translateY(-1px); }
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .btn:hover, .btn:focus-visible { background: transparent; color: var(--ink); }
-.btn--ghost { background: transparent; color: var(--ink); border-color: #4a4640; }
+.btn--ghost { background: transparent; color: var(--ink); border-color: color-mix(in srgb, var(--ink) 35%, transparent); }
 .btn--ghost:hover, .btn--ghost:focus-visible { border-color: var(--ink); }
 
 .quick { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
@@ -506,7 +507,7 @@ button:hover { transform: translateY(-1px); }
     right: 0;
     bottom: 0;
     padding: 0.6rem var(--pad);
-    background: rgba(12, 12, 12, 0.94);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
     border-top: 1px solid var(--line);
   }
   .sticky .btn { flex: 1; box-shadow: none; }
@@ -553,7 +554,7 @@ button:hover { transform: translateY(-1px); }
   overflow: hidden;
   background: var(--line);
   color: var(--accent);
-  font-family: "Cormorant Infant", Georgia, serif;
+  font-family: var(--font-head, "Cormorant Infant", Georgia, serif);
   font-size: 4.5rem;
 }
 .master__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -608,7 +609,7 @@ button:hover { transform: translateY(-1px); }
   max-width: 40rem;
   margin-inline: auto;
   padding: 0.9rem 1rem;
-  background: #1a1816;
+  background: var(--surface, #1a1816);
   border: 1px solid var(--line);
   font-size: 0.85rem;
 }
@@ -638,5 +639,7 @@ button:hover { transform: translateY(-1px); }
   text-transform: none;
   resize: vertical;
 }
-.field textarea::placeholder { color: #8c867d; }
+.field textarea::placeholder { color: var(--muted); opacity: 0.7; }
 .field textarea:focus { outline: none; border-bottom-color: var(--accent); }
+
+:root { color-scheme: var(--scheme, normal); }

@@ -176,6 +176,19 @@
       var meta = document.querySelector('meta[name="description"]');
       if (meta && S.description) meta.setAttribute("content", S.description);
       if (S.accent) document.documentElement.style.setProperty("--accent", S.accent);
+
+      // --- Тема: цвета, шрифты, фон (необязательно) ---
+      var T = S.theme || {};
+      var rootStyle = document.documentElement.style;
+      var themeVars = { bg: "--bg", ink: "--ink", muted: "--muted", line: "--line", accent: "--accent", surface: "--surface", onAccent: "--on-accent", danger: "--danger", scheme: "--scheme", fontHead: "--font-head", fontBody: "--font-body", headWeight: "--head-weight" };
+      Object.keys(themeVars).forEach(function (k) { if (T[k]) rootStyle.setProperty(themeVars[k], T[k]); });
+      if (T.fontsUrl) {
+        var fl = document.createElement("link");
+        fl.rel = "stylesheet";
+        fl.href = T.fontsUrl;
+        document.head.appendChild(fl);
+      }
+      if (T.background) document.body.style.background = T.background;
       if (S.demo) {
         if (S.demoText) setText($("demo-banner"), S.demoText);
         $("demo-banner").hidden = false;
@@ -247,7 +260,7 @@
       // --- Фото вверху и галерея ---
       if (S.heroImage) {
         var header = document.getElementById("top");
-        header.style.backgroundImage = "linear-gradient(180deg, rgba(12,12,12,0.55), #0c0c0c), url('" + String(S.heroImage).replace(/'/g, "%27") + "')";
+        header.style.backgroundImage = "linear-gradient(180deg, rgba(12,12,12,0.55), var(--bg)), url('" + String(S.heroImage).replace(/'/g, "%27") + "')";
       }
       if (S.gallery && S.gallery.length) {
         var list = $("gallery-list");
